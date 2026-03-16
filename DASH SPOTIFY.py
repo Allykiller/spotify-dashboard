@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import numpy as np
+import os
 
 # ══════════════════════════════════════════════
 # CONFIGURAÇÃO DA PÁGINA
@@ -144,7 +145,7 @@ def bar_v(df, x_col, y_col, text_fmt=",d", height=320, pad_pct=0.18):
 @st.cache_data
 def load_data():
     df = pd.read_csv(
-        r"C:\Users\Allykiller\Documents\MEUS DASHBOARDS\SPOTIFY\spotify_user_behavior_realistic_50000_rows.csv"
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "spotify_user_behavior_realistic_50000_rows.csv")
     )
     df["signup_date"]  = pd.to_datetime(df["signup_date"])
     df["signup_year"]  = df["signup_date"].dt.year
